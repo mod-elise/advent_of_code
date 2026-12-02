@@ -32,4 +32,4 @@ def calculate_distance(program):
 
 program = convert_to_numbers(program)
 distance = calculate_distance(program)
-print (distance)
+print ("The answer to part 1 is",distance)
