@@ -23,8 +23,6 @@ def calculate_distance(program):
     for next in program:
         if next > current:
             distance = distance + (next-current)
-        elif next == current:
-            distance = distance + 6
         else:
             distance =  distance + 6 - current + next           
         current = next
