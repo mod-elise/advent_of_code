@@ -38,7 +38,7 @@ except FileNotFoundError:
 
 crate_ids = [ int(x) for x in crate_ids ]
 allcounted = Counter(crate_ids)
-
+ 
 contraptions_gizmos_apparatuses = find_contraptions_gizmos_apparatuses(allcounted)
 thingamabobs_thingamajigs_screws = find_thingamabobs_thingamajigs_screws(allcounted)
 
