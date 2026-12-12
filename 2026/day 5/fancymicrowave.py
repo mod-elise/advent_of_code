@@ -74,9 +74,41 @@ def sum_numbers(numbers):
         sum = sum + int(number)
     return sum
 
+def explore_node(number, instructions, seen, queue):
+    queue.remove(number)
+    for instruction in instructions:
+        instruction = extract_instruction(instruction)
+        operation = get_operation(instruction)
+        if operation == "append":
+            result = append(number, instruction)
+        elif operation == "multiply":
+            result = multiply(number, instruction[1:])
+        elif operation == "divide":
+            result = divide(number, instruction[1:])
+        elif operation == "replaces":
+            result = replaces(number, instruction)
+        elif operation == "octal":
+            result = octal (number)
+        elif operation == "backspace":
+            result = backspace(number)
+        if result not in seen and len(result) < 5:
+            seen.append(result)
+            queue.append(result)
+
+
 instructions = "[0->7] [/2] [1] [*8] [1->9] [oct] [*7] [bksp] [3]".split()
 reachable_numbers = set(get_reachables(instructions,3,0))
 sum = sum_numbers(reachable_numbers)
-
 print ("The answer to part 1 is ", sum)
 
+seen = ["0"]
+queue = ["0"]
+
+explore_node("0",instructions,seen, queue)
+
+while len(queue) != 0:
+    for item in queue:
+        explore_node(item,instructions,seen, queue)
+
+sum = sum_numbers(seen)
+print ("The answer to part 2 is ", sum)
